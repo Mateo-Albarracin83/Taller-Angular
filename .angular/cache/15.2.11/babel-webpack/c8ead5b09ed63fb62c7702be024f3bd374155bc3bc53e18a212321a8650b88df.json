@@ -1,0 +1,1 @@
+{"ast":null,"code":"/** Polyfills file for Angular apps - left minimal for this scaffold */\nimport 'zone.js';","map":null,"metadata":{},"sourceType":"module","externalDependencies":[]}

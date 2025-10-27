@@ -1,0 +1,50 @@
+<div class="series-container">
+  <div class="row">
+    <div class="col-md-7">
+      <div class="card">
+        <div class="card-body">
+          <div *ngIf="loading">Loading series...</div>
+          <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+          <table *ngIf="!loading && !error" class="table table-striped">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Channel</th>
+                <th>Seasons</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let s of series" (click)="selectSerie(s)" style="cursor: pointer;">
+                <td>{{ s.id }}</td>
+                <td>{{ s.name }}</td>
+                <td>{{ s.channel }}</td>
+                <td>{{ s.seasons }}</td>
+              </tr>
+            </tbody>
+          </table>
+          <p *ngIf="!loading && !error && series.length" class="mt-2"> 
+            <strong>Seasons average: {{ averageSeasons }}</strong>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-5">
+      <div *ngIf="selected" class="card">
+        <img *ngIf="(selected.image || selected.poster); else noImage" [src]="selected.image || selected.poster" class="card-img-top" alt="{{selected.name}}">
+        <ng-template #noImage>
+          <div class="text-center p-3">No image</div>
+        </ng-template>
+        <div class="card-body">
+          <h5 class="card-title">{{ selected.name }}</h5>
+          <p class="card-text"><strong>Channel:</strong> {{ selected.channel }}</p>
+          <p class="card-text"><strong>Seasons:</strong> {{ selected.seasons }}</p>
+          <p class="card-text">{{ selected.description }}</p>
+        </div>
+      </div>
+      <div *ngIf="!selected" class="text-muted">Haz click en una serie para ver detalles.</div>
+    </div>
+  </div>
+</div>
